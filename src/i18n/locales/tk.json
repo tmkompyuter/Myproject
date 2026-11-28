@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "Toý Mekany",
+    "tagline": "Toýuňyz üçin mynasyp mekan.",
+    "description": "Türkmenistanda toý dabaralary üçin mynasyp zaly tapyň.",
+    "homeLabel": "Toý Mekany baş sahypa"
+  },
+  "nav": {
+    "main": "Esasy menýu",
+    "home": "Baş sahypa",
+    "halls": "Toý mekanlary",
+    "requests": "Sargytlarym",
+    "manage": "Dolandyryş",
+    "admin": "Admin",
+    "login": "Giriş",
+    "register": "Hasap döretmek"
+  },
+  "language": {
+    "label": "Dil",
+    "tk": "Türkmençe",
+    "en": "English",
+    "ru": "Русский"
+  },
+  "home": {
+    "eyebrow": "Türkmenistanda toý dabaralary",
+    "title": "Ýatdan çykmajak günüňiz üçin iň mynasyp mekan.",
+    "description": "Şäheriňize, myhman sanyna we meýilnamaňyza laýyk gelýän toý zalyny tapyň. Gözlegiňizi bir ýerden başlaň.",
+    "primaryAction": "Toý mekanlaryny görmek",
+    "secondaryAction": "Hasap döretmek",
+    "cardEyebrow": "Gözlegiňiz şu ýerden başlanýar",
+    "cardTitle": "Özüňize laýyk dabarany meýilleşdiriň",
+    "regionLabel": "Sebitler",
+    "regionValue": "Aşgabatdan Marya çenli",
+    "guestsLabel": "Myhmanlar",
+    "guestsValue": "Uly we kiçi dabaralar",
+    "dateLabel": "Meýilnama",
+    "dateValue": "Sene we wagt boýunça",
+    "cardNote": "Zallaryň sanawy we gözleg gurallary indiki tapgyrlarda goşular.",
+    "sectionEyebrow": "Toýuňyz siziňki ýaly özboluşly",
+    "sectionTitle": "Gözlegden dabaranyňyza çenli",
+    "sectionDescription": "Mekanlary deňeşdirmek we saýlan zalyňyza ýüz tutmak üçin ýönekeý başlangyç nokady."
+  },
+  "pages": {
+    "halls": {
+      "eyebrow": "Gözleg",
+      "title": "Toý mekanlaryny tapyň",
+      "description": "Sebit, myhman sany, býujet we sene boýunça gözleg şu ýerde bolar.",
+      "note": "Toý zallarynyň sanawy indiki gurluşyk tapgyrynda goşular."
+    },
+    "hallDetail": {
+      "eyebrow": "Toý zaly",
+      "title": "Zal barada maglumat",
+      "description": "Suratlar, hyzmatlar, menýular, bukjalar we boş seneler şu sahypada görkeziler.",
+      "note": "Bu başlangyç sahypadyr; zal maglumatlary heniz birikdirilmedi.",
+      "identifier": "Sahypa salgysyndaky zal belgisi: {{id}}"
+    },
+    "login": {
+      "eyebrow": "Hoş geldiňiz",
+      "title": "Hasabyňyza giriň",
+      "description": "Hasabyňyza girip, toý haýyşlaryňyzy bir ýerden yzarlaň.",
+      "note": "Giriş we hasap hyzmatlary indiki tapgyrlarda goşular."
+    },
+    "register": {
+      "eyebrow": "Täze başlangyç",
+      "title": "Hasap dörediň",
+      "description": "Toý zallaryny saýlaň we sargyt haýyşlaryňyzy yzarlaň.",
+      "note": "Hasap döretmek heniz işjeň däl; bu diňe başlangyç sahypadyr."
+    },
+    "requests": {
+      "eyebrow": "Şahsy otag",
+      "title": "Sargyt haýyşlarym",
+      "description": "Toý zallaryna iberen haýyşlaryňyzyň ýagdaýyny şu ýerden görüň.",
+      "note": "Sargytlary görkezmek üçin hasap we maglumat binýady birikdirilenden soň dowam ediler."
+    },
+    "manage": {
+      "eyebrow": "Zal dolandyryşy",
+      "title": "Zalyňyzy dolandyryň",
+      "description": "Zal maglumatlaryny, suratlary, menýulary we sargytlary dolandyryň.",
+      "note": "Zal dolandyryş paneli indiki tapgyrlarda dörediler."
+    },
+    "admin": {
+      "eyebrow": "Dolandyryş",
+      "title": "Uly administrator paneli",
+      "description": "Zallary we ulanyjylary dolandyrmak üçin aýratyn iş meýdany.",
+      "note": "Dolandyryş gurallary indiki tapgyrlarda dörediler."
+    },
+    "notFound": {
+      "eyebrow": "Sahypa tapylmady",
+      "title": "Bu salgyda sahypa ýok",
+      "description": "Sahypa göçürilen ýa-da salgysy nädogry bolup biler.",
+      "note": "Baş sahypa dolanyp, gözlegiňizi täzeden başlaň."
+    }
+  },
+  "common": {
+    "comingSoon": "Bu bölüm taýýarlanýar",
+    "home": "Baş sahypa",
+    "register": "Hasap döretmek",
+    "login": "Giriş"
+  },
+  "footer": {
+    "description": "Türkmenistanda toý dabaralary üçin zallary tapmak we meýilleşdirmek üçin başlangyç nokady.",
+    "explore": "Gözleg",
+    "account": "Hasap",
+    "copyright": "© {{year}} Toý Mekany. Ähli hukuklar goralan."
+  }
+}

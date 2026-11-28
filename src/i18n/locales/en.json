@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "Toý Mekany",
+    "tagline": "A beautiful place for your celebration.",
+    "description": "Find a wedding hall for your celebration in Turkmenistan.",
+    "homeLabel": "Toý Mekany home"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "halls": "Wedding halls",
+    "requests": "My requests",
+    "manage": "Manage",
+    "admin": "Admin",
+    "login": "Log in",
+    "register": "Create account"
+  },
+  "language": {
+    "label": "Language",
+    "tk": "Türkmençe",
+    "en": "English",
+    "ru": "Русский"
+  },
+  "home": {
+    "eyebrow": "Wedding celebrations in Turkmenistan",
+    "title": "A special place for your once-in-a-lifetime day.",
+    "description": "Find a wedding hall that fits your city, guest list, and plans. Start your search in one place.",
+    "primaryAction": "Explore wedding halls",
+    "secondaryAction": "Create an account",
+    "cardEyebrow": "Your search starts here",
+    "cardTitle": "Plan a celebration that feels like yours",
+    "regionLabel": "Regions",
+    "regionValue": "From Ashgabat to Mary",
+    "guestsLabel": "Guest list",
+    "guestsValue": "For gatherings big and small",
+    "dateLabel": "Your plans",
+    "dateValue": "By date and time",
+    "cardNote": "Hall listings and search tools will arrive in the next steps.",
+    "sectionEyebrow": "Your celebration, your way",
+    "sectionTitle": "From first search to your special day",
+    "sectionDescription": "A simple starting point for comparing venues and contacting the hall you choose."
+  },
+  "pages": {
+    "halls": {
+      "eyebrow": "Explore",
+      "title": "Find a wedding hall",
+      "description": "Search by region, guest count, budget, and date will live here.",
+      "note": "The hall directory will be added in the next build step."
+    },
+    "hallDetail": {
+      "eyebrow": "Wedding hall",
+      "title": "Hall details",
+      "description": "Photos, amenities, menus, packages, and available dates will appear on this page.",
+      "note": "This is a starter page; hall information is not connected yet.",
+      "identifier": "Hall identifier from the URL: {{id}}"
+    },
+    "login": {
+      "eyebrow": "Welcome back",
+      "title": "Log in to your account",
+      "description": "Sign in to keep track of your wedding requests in one place.",
+      "note": "Sign-in and account services will be added in a later step."
+    },
+    "register": {
+      "eyebrow": "A fresh start",
+      "title": "Create your account",
+      "description": "Explore halls and keep your booking requests together.",
+      "note": "Account creation is not active yet; this is a starter page."
+    },
+    "requests": {
+      "eyebrow": "Your space",
+      "title": "My booking requests",
+      "description": "Check the status of requests you have sent to wedding halls.",
+      "note": "Request history will be connected after accounts and the database are in place."
+    },
+    "manage": {
+      "eyebrow": "Hall management",
+      "title": "Manage your hall",
+      "description": "Update hall details, photos, menus, and booking requests.",
+      "note": "The hall management panel will be built in a later step."
+    },
+    "admin": {
+      "eyebrow": "Administration",
+      "title": "Superadmin workspace",
+      "description": "A dedicated place to manage halls and platform users.",
+      "note": "Administration tools will be built in a later step."
+    },
+    "notFound": {
+      "eyebrow": "Page not found",
+      "title": "There is no page at this address",
+      "description": "The page may have moved, or the address may be incorrect.",
+      "note": "Return home and start your search again."
+    }
+  },
+  "common": {
+    "comingSoon": "This section is being prepared",
+    "home": "Back to home",
+    "register": "Create an account",
+    "login": "Log in"
+  },
+  "footer": {
+    "description": "A starting point for finding and planning wedding celebrations across Turkmenistan.",
+    "explore": "Explore",
+    "account": "Account",
+    "copyright": "© {{year}} Toý Mekany. All rights reserved."
+  }
+}
