@@ -73,6 +73,38 @@ The roles are `customer`, `hall_admin`, and `superadmin`. Anonymous visitors hav
 
 The profile trigger allows privileged operations when `auth.uid()` is null, as in the SQL Editor and service-role context. Anonymous and ordinary signed-in clients are not granted direct table writes that could use this exception.
 
-## Migrations not included in Step 2A
+## Booking functions and the price view (Step 2B part 1)
 
-Booking request creation, server-side price calculation, approval/rejection, and seed data are deferred to Step 2B. No payment or notification tables are defined here.
+All functions below are `SECURITY DEFINER` with a fixed, empty `search_path`, so they read and write with the function owner's privileges while their access is narrowed by explicit `revoke`/`grant`. Every function is safe to run twice (`create or replace`, and the view uses `drop ... cascade` before `create`).
+
+### calculate_booking_price
+
+`calculate_booking_price(hall_id, package_id, guest_count, selected_menu_item_ids uuid[] default [])` returns `jsonb` with `price_per_person`, `total_price`, and an `items` snapshot. The hall must be approved and the package must belong to that hall; `guest_count` must be at least the package `min_guests`. Fixed packages (economy/standard/premium) use `price_per_person x guests` and snapshot the package's linked active items. Custom packages compute `(base fee + sum of selected items' price_per_person) x guests`; at least one item is required, and every selected item must be active and belong to the same hall. Callable by anon and authenticated so the website can show a live total; it never writes.
+
+### create_booking_request
+
+`create_booking_request(hall_id, package_id, event_date, slot, guest_count, phone, note, selected_menu_item_ids)` returns the new `booking_requests` row. Requires `auth.uid()`. The event date must be in the future, the slot key must exist in the hall's `slots` JSON, the guest count must be within the hall's capacity range, and the phone must be non-empty. The slot must not already be booked or blocked. A user cannot submit a duplicate pending request for the same hall, date, and slot, and no more than 10 pending requests per user per day are allowed. Price and snapshots are computed by calling `calculate_booking_price` inside the function; the caller never passes a price. Revoked from `public` and `anon`, granted to `authenticated`.
+
+### approve_booking_request
+
+`approve_booking_request(request_id)` returns the updated `booking_requests` row. The caller must be that hall's admin or a superadmin; the request must be in the `new` state. The request row is locked `for update`; if the slot is already booked or blocked the function raises a clear error and changes nothing. Otherwise it inserts a `hall_availability` row with status `booked` and `booking_request_id`, then sets the request to `approved`. Revoked from `public` and `anon`, granted to `authenticated`.
+
+### reject_booking_request
+
+`reject_booking_request(request_id)` returns the updated `booking_requests` row. The same permission check as approval applies. Works for `new` and `approved` requests; an already-rejected request cannot be rejected again. If the request was approved, the function deletes its booked `hall_availability` row so the slot is free again, then sets the request to `rejected`. Revoked from `public` and `anon`, granted to `authenticated`.
+
+### halls_available_on
+
+`halls_available_on(for_date, for_slot booking_slot default null)` returns the set of ids of approved halls that have a free slot on the given date. When `for_slot` is null it checks every slot the hall offers; otherwise it checks only that slot, and the hall must offer it in its `slots` JSON. Callable by anon and authenticated.
+
+### halls_with_min_price view
+
+`halls_with_min_price` selects every hall plus `min_price_per_person`, the live lowest `price_per_person` among that hall's economy, standard, and premium packages (null when it has none). It is created with `security_invoker = true`, so RLS on `halls` and `packages` still applies to the caller. Select is granted to anon and authenticated.
+
+### Manual tests
+
+`supabase/tests/step2b_tests.sql` is a labelled, ordered manual test script for these functions and the view. It is not run automatically and is not executable as-is: it uses named parameters (`:H1`, `:REQ1`, etc.) that the seed data (Step 2B part 2) must define, and it relies on the SQL Editor's "Run as" to switch between anon, customer, and hall-admin users. Each block prints a labelled result or an expected error message.
+
+## Migrations not included in Step 2B part 1
+
+Seed data (Step 2B part 2) and the Edge Function that invites a hall administrator (Step 8) are deferred. No payment or notification tables are defined.

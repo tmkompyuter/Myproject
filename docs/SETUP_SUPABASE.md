@@ -8,7 +8,12 @@
    2. `002_helper_functions.sql`
    3. `003_rls_policies.sql`
    4. `004_storage.sql`
-3. Confirm each query completes before running the next file. These are ordered migrations; run them once against a fresh project. Step 2A does not add seed data or booking functions.
+   5. `005_calculate_booking_price.sql`
+   6. `006_create_booking_request.sql`
+   7. `007_approve_reject.sql`
+   8. `008_halls_available_on.sql`
+   9. `009_halls_with_min_price.sql`
+3. Confirm each query completes before running the next file. These are ordered migrations; run them once against a fresh project. Files 005-009 are the booking functions and the min-price view; each is self-contained and safe to run twice, but they depend on the tables and policies from 001-004 and on each other (`006` calls `005`; `007` is independent), so keep the order. Step 2B part 1 adds no seed data.
 
 The signup trigger creates a `customer` profile automatically when a user is added to Supabase Auth.
 

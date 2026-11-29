@@ -143,6 +143,43 @@ export type BookingRequestsRow = {
   updated_at: string;
 };
 
+export type BookingPriceItem = {
+  id: string;
+  name_tk: string;
+  name_en: string;
+  name_ru: string;
+  price_per_person: number;
+  category: MenuCategory;
+};
+
+export type BookingPriceResult = {
+  price_per_person: number;
+  total_price: number;
+  items: BookingPriceItem[];
+};
+
+export type CalculateBookingPriceArgs = {
+  hall_id: string;
+  package_id: string;
+  guest_count: number;
+  selected_menu_item_ids?: string[];
+};
+
+export type CreateBookingRequestArgs = {
+  hall_id: string;
+  package_id: string;
+  event_date: string;
+  slot: BookingSlot;
+  guest_count: number;
+  phone: string;
+  note?: string | null;
+  selected_menu_item_ids?: string[];
+};
+
+export type HallsWithMinPriceRow = HallsRow & {
+  min_price_per_person: number | null;
+};
+
 type Table<Row, Insert, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;
@@ -207,6 +244,7 @@ export type Database = {
       hall_availability_public: View<
         Pick<HallAvailabilityRow, "hall_id" | "date" | "slot" | "status">
       >;
+      halls_with_min_price: View<HallsWithMinPriceRow>;
     };
     Functions: {
       is_superadmin: {
@@ -216,6 +254,26 @@ export type Database = {
       is_hall_admin_of: {
         Args: { target_hall_id: string };
         Returns: boolean;
+      };
+      calculate_booking_price: {
+        Args: CalculateBookingPriceArgs;
+        Returns: BookingPriceResult;
+      };
+      create_booking_request: {
+        Args: CreateBookingRequestArgs;
+        Returns: BookingRequestsRow;
+      };
+      approve_booking_request: {
+        Args: { request_id: string };
+        Returns: BookingRequestsRow;
+      };
+      reject_booking_request: {
+        Args: { request_id: string };
+        Returns: BookingRequestsRow;
+      };
+      halls_available_on: {
+        Args: { for_date: string; for_slot?: BookingSlot };
+        Returns: string;
       };
     };
     Enums: {
